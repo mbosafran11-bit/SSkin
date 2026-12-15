@@ -1,6 +1,6 @@
 # Sskin — Offline Skins for Fabric 26.2
 
-Ultra-lightweight, zero-polling offline skin loader for **Minecraft 26.2 (Fabric)**.
+Made by **Samirjod12** — ultra-lightweight, zero-polling offline skin loader for **Minecraft 26.2 (Fabric)**.
 
 ## Features
 - **Zero-Impact Performance**: Decodes and uploads skin PNGs once to GPU `DynamicTexture`, then resolves skins in `O(1)` with zero disk I/O and zero heap allocations per frame.

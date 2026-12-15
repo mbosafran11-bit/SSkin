@@ -263,6 +263,7 @@ public final class SskinConfigScreen extends Screen {
 
 		graphics.centeredText(this.font, this.title, this.width / 2, 12, 0xFFFFFFFF);
 		graphics.centeredText(this.font, Component.translatable("sskin.subtitle"), this.width / 2, 26, 0xFFAAAAAA);
+		graphics.centeredText(this.font, Component.literal("Made by Samirjod12"), this.width / 2, this.height - 12, 0xFF71717A);
 
 		// Render head icons for visible skin rows
 		OfflineSkinManager.LoadedSkin selected = OfflineSkinManager.getSelectedSkin();

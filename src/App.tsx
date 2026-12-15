@@ -200,6 +200,8 @@ export default function App() {
                 Sskin — Fabric 26.2 Offline Skin Engine
               </h1>
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 mt-1.5 font-mono">
+                <span>Made by Samirjod12</span>
+                <span aria-hidden="true">·</span>
                 <span>Minecraft 26.2</span>
                 <span aria-hidden="true">·</span>
                 <span>Fabric Loader 0.20.1</span>
