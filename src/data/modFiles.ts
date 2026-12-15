@@ -22,7 +22,7 @@ export const MOD_TEXT_FILES: ModTextFile[] = [
   },
   {
     "path": "gradle.properties",
-    "content": "org.gradle.jvmargs=-Xmx1G\norg.gradle.parallel=true\norg.gradle.configuration-cache=true\n\n# Fabric Properties (Minecraft 26.2 Unobfuscated)\nminecraft_version=26.2\nloader_version=0.20.1\nloom_version=1.19-SNAPSHOT\n\n# Mod Properties\nmod_version=1.0.0\nmaven_group=com.sskin\narchives_base_name=sskin\n\n# Dependencies\nfabric_api_version=0.161.2+26.2\nmodmenu_version=20.0.0-beta.4\n",
+    "content": "org.gradle.jvmargs=-Xmx1G\norg.gradle.parallel=true\norg.gradle.configuration-cache=true\n\n# Fabric Properties (Minecraft 26.2 Unobfuscated)\nminecraft_version=26.2\nloader_version=0.19.3\nloom_version=1.19-SNAPSHOT\n\n# Mod Properties\nmod_version=1.0.0\nmaven_group=com.sskin\narchives_base_name=sskin\n\n# Dependencies\nfabric_api_version=0.161.2+26.2\nmodmenu_version=20.0.0-beta.4\n",
     "executable": false
   },
   {
@@ -102,7 +102,7 @@ export const MOD_TEXT_FILES: ModTextFile[] = [
   },
   {
     "path": "src/main/resources/fabric.mod.json",
-    "content": "{\n\t\"schemaVersion\": 1,\n\t\"id\": \"sskin\",\n\t\"version\": \"${version}\",\n\t\"name\": \"Sskin\",\n\t\"description\": \"Ultra-lightweight offline skin loader for Minecraft 26.2. Supports 64x32 & 64x64 skins, Mod Menu configuration, drag-and-drop skin imports, and full Scape cape compatibility.\",\n\t\"authors\": [\n\t\t\"Samirjod12\"\n\t],\n\t\"contact\": {\n\t\t\"homepage\": \"https://github.com/mbosafran11-bit/SSkin\",\n\t\t\"sources\": \"https://github.com/mbosafran11-bit/SSkin\"\n\t},\n\t\"license\": \"MIT\",\n\t\"icon\": \"assets/sskin/icon.png\",\n\t\"environment\": \"client\",\n\t\"entrypoints\": {\n\t\t\"client\": [\n\t\t\t\"com.sskin.SskinClient\"\n\t\t],\n\t\t\"modmenu\": [\n\t\t\t\"com.sskin.compat.ModMenuIntegration\"\n\t\t]\n\t},\n\t\"mixins\": [\n\t\t{\n\t\t\t\"config\": \"sskin.client.mixins.json\",\n\t\t\t\"environment\": \"client\"\n\t\t}\n\t],\n\t\"depends\": {\n\t\t\"fabricloader\": \">=0.20.1\",\n\t\t\"minecraft\": \"~26.2\",\n\t\t\"java\": \">=25\",\n\t\t\"fabric-api\": \"*\"\n\t},\n\t\"suggests\": {\n\t\t\"modmenu\": \">=20.0.0-beta.4\"\n\t}\n}\n",
+    "content": "{\n\t\"schemaVersion\": 1,\n\t\"id\": \"sskin\",\n\t\"version\": \"${version}\",\n\t\"name\": \"Sskin\",\n\t\"description\": \"Ultra-lightweight offline skin loader for Minecraft 26.2. Supports 64x32 & 64x64 skins, Mod Menu configuration, drag-and-drop skin imports, and full Scape cape compatibility.\",\n\t\"authors\": [\n\t\t\"Samirjod12\"\n\t],\n\t\"contact\": {\n\t\t\"homepage\": \"https://github.com/mbosafran11-bit/SSkin\",\n\t\t\"sources\": \"https://github.com/mbosafran11-bit/SSkin\"\n\t},\n\t\"license\": \"MIT\",\n\t\"icon\": \"assets/sskin/icon.png\",\n\t\"environment\": \"client\",\n\t\"entrypoints\": {\n\t\t\"client\": [\n\t\t\t\"com.sskin.SskinClient\"\n\t\t],\n\t\t\"modmenu\": [\n\t\t\t\"com.sskin.compat.ModMenuIntegration\"\n\t\t]\n\t},\n\t\"mixins\": [\n\t\t{\n\t\t\t\"config\": \"sskin.client.mixins.json\",\n\t\t\t\"environment\": \"client\"\n\t\t}\n\t],\n\t\"depends\": {\n\t\t\"fabricloader\": \">=0.19.2\",\n\t\t\"minecraft\": \"~26.2\",\n\t\t\"java\": \">=25\",\n\t\t\"fabric-api\": \"*\"\n\t},\n\t\"suggests\": {\n\t\t\"modmenu\": \">=20.0.0-beta.4\"\n\t}\n}\n",
     "executable": false
   }
 ];

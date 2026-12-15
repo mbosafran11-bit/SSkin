@@ -204,7 +204,7 @@ export default function App() {
                 <span aria-hidden="true">·</span>
                 <span>Minecraft 26.2</span>
                 <span aria-hidden="true">·</span>
-                <span>Fabric Loader 0.20.1</span>
+                <span>Fabric Loader 0.19.3+</span>
                 <span aria-hidden="true">·</span>
                 <span>ModMenu 20.0.0-beta.4</span>
                 <span aria-hidden="true">·</span>
