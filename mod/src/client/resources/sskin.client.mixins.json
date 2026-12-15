@@ -3,6 +3,7 @@
 	"package": "com.sskin.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"PlayerInfoMixin",
 		"AbstractClientPlayerMixin"
 	],
 	"injectors": {

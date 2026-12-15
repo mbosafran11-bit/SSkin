@@ -1,8 +1,10 @@
 package com.sskin.skin;
 
+import com.mojang.authlib.GameProfile;
 import com.sskin.config.SskinConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.core.ClientAsset;
@@ -260,11 +262,11 @@ public final class OfflineSkinManager {
 	}
 
 	/**
-	 * Hot-path skin resolver called from AbstractClientPlayer#getSkin().
+	 * Hot-path skin resolver called from PlayerInfo#getSkin() (before cape mixins on AbstractClientPlayer).
 	 * Performs zero disk I/O and zero per-frame allocations in steady state.
 	 */
-	public static @Nullable PlayerSkin resolveForPlayer(AbstractClientPlayer player, PlayerSkin original) {
-		if (!texturesReady) {
+	public static @Nullable PlayerSkin resolveForProfile(@Nullable GameProfile profile, PlayerSkin original) {
+		if (!texturesReady || profile == null) {
 			return null;
 		}
 		SskinConfig config = SskinConfig.get();
@@ -274,7 +276,7 @@ public final class OfflineSkinManager {
 
 		LoadedSkin match = null;
 		if (config.matchByUsername && !SKINS_BY_USERNAME.isEmpty()) {
-			String name = player.getGameProfile().name();
+			String name = profile.name();
 			if (name != null && !name.isEmpty()) {
 				match = SKINS_BY_USERNAME.get(name.toLowerCase(Locale.ROOT));
 			}
@@ -285,7 +287,7 @@ public final class OfflineSkinManager {
 			if (selected != null) {
 				if (config.applySelectedToAllPlayers) {
 					match = selected;
-				} else if (config.applySelectedToLocalPlayer && player == Minecraft.getInstance().player) {
+				} else if (config.applySelectedToLocalPlayer && isLocalProfile(profile)) {
 					match = selected;
 				}
 			}
@@ -296,5 +298,23 @@ public final class OfflineSkinManager {
 		}
 
 		return match.buildOrReuse(original, config.modelMode, config.preserveExternalCapes);
+	}
+
+	private static boolean isLocalProfile(GameProfile profile) {
+		Minecraft mc = Minecraft.getInstance();
+		LocalPlayer local = mc.player;
+		if (local != null) {
+			GameProfile localProfile = local.getGameProfile();
+			return Objects.equals(profile.id(), localProfile.id())
+					|| profile.name().equalsIgnoreCase(localProfile.name());
+		}
+		return profile.name().equalsIgnoreCase(mc.getUser().getName());
+	}
+
+	/**
+	 * Fallback resolver when AbstractClientPlayer has no PlayerInfo.
+	 */
+	public static @Nullable PlayerSkin resolveForPlayer(AbstractClientPlayer player, PlayerSkin original) {
+		return resolveForProfile(player.getGameProfile(), original);
 	}
 }
