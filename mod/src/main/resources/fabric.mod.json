@@ -1,0 +1,39 @@
+{
+	"schemaVersion": 1,
+	"id": "sskin",
+	"version": "${version}",
+	"name": "Sskin",
+	"description": "Ultra-lightweight offline skin loader for Minecraft 26.2. Supports 64x32 & 64x64 skins, Mod Menu configuration, drag-and-drop skin imports, and full Scape cape compatibility.",
+	"authors": [
+		"Sskin"
+	],
+	"contact": {
+		"sources": "https://github.com/yourname/sskin"
+	},
+	"license": "MIT",
+	"icon": "assets/sskin/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.sskin.SskinClient"
+		],
+		"modmenu": [
+			"com.sskin.compat.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		{
+			"config": "sskin.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": ">=20.0.0-beta.4"
+	}
+}

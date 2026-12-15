@@ -1,0 +1,6 @@
+{
+  "name": "Sskin — Fabric 26.2 Offline Skin Studio",
+  "description": "Ultra-lightweight Fabric 26.2 offline skin mod builder, 64x32 & 64x64 skin tester, Mod Menu config generator, and GitHub-ready mod exporter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

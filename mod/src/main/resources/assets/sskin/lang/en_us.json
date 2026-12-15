@@ -1,0 +1,23 @@
+{
+  "sskin.title": "Sskin — Offline Skins",
+  "sskin.subtitle": "Drop 64x64 or 64x32 PNG skins here, or add them to your skin folders.",
+  "sskin.option.enabled": "Sskin Active",
+  "sskin.option.model": "Arm Model",
+  "sskin.option.model.auto": "Auto",
+  "sskin.option.model.wide": "Wide (Steve)",
+  "sskin.option.model.slim": "Slim (Alex)",
+  "sskin.option.apply_self": "Apply Selected to Me",
+  "sskin.option.match_username": "Match by Username",
+  "sskin.option.preserve_cape": "Preserve Capes (Scape)",
+  "sskin.option.apply_all_offline": "Apply to All Players",
+  "sskin.option.scan_mods_folder": "Scan mods/sskin Folder",
+  "sskin.action.open_skins": "Open Skins Folder",
+  "sskin.action.open_mods_skins": "Open mods/sskin",
+  "sskin.action.reload": "Reload Skins",
+  "sskin.action.clear": "Use Default Skin",
+  "sskin.action.done": "Save & Done",
+  "sskin.search.placeholder": "Search skins...",
+  "sskin.status.empty": "No PNG skins found. Drop a 64x64 or 64x32 PNG onto this window!",
+  "sskin.toast.imported": "Offline skin added",
+  "sskin.toast.import_failed": "Invalid PNG (expected 64x64 or 64x32)"
+}
