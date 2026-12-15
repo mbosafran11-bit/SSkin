@@ -55,8 +55,8 @@ public final class OfflineSkinManager {
 		private final DynamicTexture headTexture;
 
 		// Single-slot zero-allocation PlayerSkin cache for hot rendering path
-		private volatile @Nullable ClientAsset.Texture lastCape;
-		private volatile @Nullable ClientAsset.Texture lastElytra;
+		private volatile ClientAsset.@Nullable Texture lastCape;
+		private volatile ClientAsset.@Nullable Texture lastElytra;
 		private volatile @Nullable PlayerModelType lastModel;
 		private volatile @Nullable PlayerSkin cachedSkin;
 
