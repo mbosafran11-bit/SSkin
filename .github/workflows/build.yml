@@ -1,0 +1,38 @@
+name: Build Sskin Fabric 26.2
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Setup JDK 25
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+
+      - name: Make Gradle wrapper executable
+        working-directory: mod
+        run: chmod +x ./gradlew
+
+      - name: Build Fabric mod JAR
+        working-directory: mod
+        run: ./gradlew build
+
+      - name: Upload compiled JAR
+        uses: actions/upload-artifact@v7
+        with:
+          name: Sskin-Fabric-26.2
+          path: mod/build/libs/*.jar

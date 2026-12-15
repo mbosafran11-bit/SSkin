@@ -8,7 +8,8 @@
 		"Sskin"
 	],
 	"contact": {
-		"sources": "https://github.com/yourname/sskin"
+		"homepage": "https://github.com/mbosafran11-bit/SSkin",
+		"sources": "https://github.com/mbosafran11-bit/SSkin"
 	},
 	"license": "MIT",
 	"icon": "assets/sskin/icon.png",
